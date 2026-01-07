@@ -1,0 +1,210 @@
+import time
+import random
+
+# Sets and creates variables
+agree_choice = 0
+container = 0
+vial = 0
+restrained = 0
+coins = 0
+gun = 0
+joined = 0
+
+# Defining a changing line code for later, text is the string and tme is the time in seconds it counts down at the end
+def countdown(text, tme):
+    for i in range(tme+1):
+        remaining = tme - i
+        print(f'\r{text} {remaining}', end='', flush=True)
+        if i < tme:
+            time.sleep(1)
+    print()
+
+
+# Setting up the story and asking for the user's name
+print("You wake up from a cryo chamber, looking around you realize this isn't where you went to sleep before the nukes hit.  There is a screen in front of you asking for an input.")
+name = input('The screen reads: "What is your name?:" What do you input? ')
+print(f'The computer flashes, now reading "Hello {name}, we hope you enjoy your stay!"')
+time.sleep(1)
+print('The computer turns off before sliding away from you, or maybe you\'re sliding away from it, you can\'t tell in your dazed state.')
+time.sleep(1)
+print('You begin to feel drowsy and pass back out.')
+time.sleep(5)
+# Continuing the story and asking the first choice
+print('As you come to you look around, you are in what appears to be a doctors office of some sort, though it feels off, almost alien.')
+time.sleep(1)
+print('Behind you a door creaks open, you try to look around before realizing your head is restrained, only allowing a small bit of movement.')
+time.sleep(1)
+print('A figure walks in front of you, it is wearing a mask but from what you can see looks like a taller human, it has a computer floating alongside it')
+time.sleep(1)
+print(f'The figure speaks: "Hello {name} I see you had went to the cryo chambers, you\'re lucky we saved you."')
+time.sleep(1)
+print('"We need your help, there\'s a disease ravaging us and we believe you are the only person with the biology to cure it."')
+time.sleep(1)
+print('"We hope you\'ll do it willingly, do you agree to let us take some blood?"')
+while agree_choice == 0:
+    answer_one = input('It awaits a yes or no answer. ')
+    if answer_one.lower() == 'yes':
+        agree_choice = 1
+    elif answer_one.lower() == 'no':
+        agree_choice = 2
+    else:
+        print('It seems not to understand you.')
+if agree_choice == 1: # if you answer yes to concenting
+    print('It seems pleased and hands you a vial.')
+    time.sleep(1)
+    print('"You can drink this if you want, you will avoid the pain that way, though you can keep it if you decide not to."')
+    vial = -1
+    while vial == -1:
+        vial_choice = input('Do you drink the vial? ')
+        if vial_choice.lower() == 'no':
+            print('It takes a needle and puts it against your shoulder, finding a vein before inseting into your arm, it hurts a lot more than you remember shots feeling.')
+            time.sleep(1)
+            print('You begin to feel drowsy, and a little out of it before the needle comes out and the figure puts it into a machine.')
+            time.sleep(1)
+            print('You faint')
+            vial = 1
+        elif vial_choice.lower() == 'yes':
+            vial = 0
+            print('You drink the vial, a smooth medicine taste fills your mouth.')
+            time.sleep(1)
+            print('The figure looks at you, seemingly satisfied as it places a needle into your arm and draws some blood.')
+            time.sleep(1)
+            countdown('Your blood is being drawn...', 5)
+            print('You hear a robotic voice seeming coming from the room "Blood draw complete"')
+            time.sleep(1)
+            print('"Thank you for participating" says the figure before handing you a few coins, they don\'t look like anything you\'ve seen before.')
+            coins = 1
+            time.sleep(1)
+            print('The figure gestures to the door "You\'e free to go"')
+        else:
+            print('It expects a yes or no.')
+elif agree_choice == 2: # if you answer no to concenting
+    print('It seems dissatisfied and puts an IV in your arm.')
+    time.sleep(1)
+    print('As the figure turns you see a chance to try to pull the IV out, you are unsure it will work or if there will be consequences, however.')
+    iv_choice = input('Do you take the chance? ')
+    tried = False
+    restrained = -1
+    while restrained == -1:
+        if iv_choice.lower() == 'yes':
+            print('It turns as you start to remove it and presses a button, robot arms come out from the chair and restrain you.  The figure is noticably angry.')
+            time.sleep(1)
+            print('The IV drip fills and starts releasing into your arm.')
+            time.sleep(1)
+            print('You pass out')
+            restrained = 1
+        elif iv_choice.lower() == 'no' or tried:
+            print('The figure turns back and the IV starts filling, you become drowsy and pass out.')
+            restrained = 0
+        else:
+            print('You only have so long to decide.')
+            tried = True
+
+# After you have had your blood drawn, includes third and fourth choices
+if coins == 1:
+    time.sleep(1)
+    leave = input('After exiting the room you see an exit to the outside, do you leave the building or explore? ')
+    exit_choice = -1
+    while exit_choice == -1:
+        if 'exit' or 'leave' in leave:
+            exit_choice = 1
+            print('You ')
+        elif 'explore' in leave:
+            exit_choice = 2
+            print('You decide to snoop around the builing, inside you find a place to exchange one of your coin for food, you realize how hungry you are.')
+            time.sleep(1)
+        else: 
+            print('I don\'t understand that.')
+else:
+    time.sleep(5)
+    print('You wake up in a new room, seemingly placed into a bed.')
+    time.sleep(1)
+    print('You get up and go to the door, before noticing there is a container by your bed.')
+    open = input('Do you open the container? ')
+    while container == 1:
+        if vial == 1 and open.lower() == 'yes': #If you have the vial and open the container
+            print('Inside you find a set of clothes, inside of those you find a syringe.')
+            #CONTUINUE HERE
+        elif open.lower() == 'yes': 
+            print('Inside you find a set of clothes, wrapped inside you find a gun with a singular bullet as well as a note which reads:')
+            time.sleep(1)
+            print('"Make good use of this, though you aren\'t allowed to have it it\'s imporant you do."')
+            time.sleep(1)
+            gun = -1
+            while gun == -1:
+                gun_take = input('Do you take the gun?')
+                if gun_take.lower() == 'yes' and restrained != 0:
+                    print('You take the gun, it feels heavy in your hand.')
+                    gun = 1
+                elif gun_take.lower() == 'no':
+                    print('You leave the gun')
+                    gun = 0
+                elif restrained == 1:
+                    print('Due to your restraints you cannot grab the gun, so you leave it.')
+                    gun = 0
+                else:
+                    print('A voice whispers in the back of your mind "Take the gun, say yes"')
+            time.sleep(1)
+            print('You close the container and exit the room to the hallway, the hallway is empty, with one door open.')
+            time.sleep(1)
+            leave_choice = -1
+            while leave_choice == -1:
+                entry = input('Do you enter the open door or leave to the outside?')
+                if 'leave' in entry.lower():
+                    print('You leave the building to the streets, it is like nothing you\'ve ever seen, the buildings are super advanced and obviously not for humans. No one is around.')
+                    time.sleep(1)
+                    car_hit = random.randint(1, 10)
+                    if car_hit == 5:
+                        print('You got hit by a car and died, how unfortunate. Go again and try to live this time.')
+                        time.sleep(10)
+                        quit()
+                    else:
+                        print('You got the boring ending, you are alive and in a new land.  Go again to get a more interesting ending.')
+                        time.sleep(10)
+                        quit()
+                elif 'enter' in entry.lower():
+                    print('Inside you see multiple of the aliens, as you can now tell, with their large eyes and tall stature, otherwise looking almost human, though they are obviously not.')
+                    time.sleep(1)
+                    print('The aliens look at you, before pressing a button closing the door behind you.')
+                    time.sleep(1)
+                    if gun == 1:
+                        print('You walk over to the aliens')
+                        time.sleep(1)
+                        print('You hear a voice in your head saying "Shoot them."')
+                        time.sleep(1)
+                        shoot_choice = input('Do you attempt to shoot them?')
+                        if shoot_choice.lower() == 'yes':
+                            print('You pull out your gun and shoot the alien in the head, it falls immediately, slumped over')
+                            time.sleep(1)
+                            print('You wake up, your body is suspended in some kind of fluid, as the window in front of you defogs you see a human staring at you.')
+                            time.sleep(1)
+                            print('"You listened well, we hope you will join us."')
+                            time.sleep(1)
+                            joined = -1
+                            while joined == -1:
+                                join_choice = input('Do you join them?')
+                                if join_choice.lower() == 'yes':
+                                    print('They free you from the vat and give you clothes and a keycard, glad you have joined their orginization.')
+                                    joined = 1
+                                    time.sleep(10)
+                                    quit()
+                                elif join_choice.lower() == 'no':
+                                    print('They frown, before pressing a button, suddenly you begin to be unable to breathe as you pass out')
+                                    time.sleep(1)
+                                    print('You died, they must not have liked that answer, go again to try something different.')
+                                    time.sleep(10)
+                                    joined = 0
+                                    quit()
+                                else:
+                                    print('Yes or No')
+
+                    else:
+                        print('The aliens pull out a gun, you regonize it as the one you left.')
+                        time.sleep(1)
+                        print('They aim the gun at your head and pull the trigger, you hear a loud bang then nothing.')
+                        time.sleep(1)
+                        print('You died, go again to do better.')
+                        time.sleep(10)
+                        quit()
+                else:
+                    print('I don\'t understand that')
